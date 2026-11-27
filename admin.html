@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Portfolio Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <main class="admin-shell">
+        <header class="admin-header">
+            <div>
+                <p class="eyebrow">PORTFOLIO MANAGEMENT</p>
+                <h1>Admin Dashboard</h1>
+            </div>
+            <a href="index.html">View portfolio</a>
+        </header>
+
+        <section id="loginPanel" class="panel login-panel">
+            <h2>Sign in</h2>
+            <p>Use the admin email and password configured in Supabase.</p>
+            <form id="loginForm">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" autocomplete="username" required>
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" autocomplete="current-password" required>
+                <button class="button primary" type="submit">Sign in</button>
+            </form>
+            <p id="loginMessage" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div id="dashboard" hidden>
+            <div class="dashboard-bar">
+                <p>Signed in as <span id="adminEmail"></span></p>
+                <button id="logoutButton" class="button secondary" type="button">Sign out</button>
+            </div>
+            <p id="dashboardMessage" class="status" role="status" aria-live="polite"></p>
+
+            <section class="panel">
+                <h2>Profile</h2>
+                <form id="profileForm" class="form-grid">
+                    <label class="field full" for="profileNameInput">Name
+                        <input id="profileNameInput" maxlength="120" required>
+                    </label>
+                    <label class="field full" for="profileBioInput">Bio
+                        <textarea id="profileBioInput" rows="6" maxlength="3000" required></textarea>
+                    </label>
+                    <label class="field" for="profileImageInput">Profile picture
+                        <input id="profileImageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                    </label>
+                    <div class="field image-preview-field">
+                        <span>Selected preview</span>
+                        <img id="profileImagePreview" alt="Selected profile preview" hidden>
+                    </div>
+                    <div class="field image-remove-field">
+                        <span>Current picture</span>
+                        <button id="removeProfileImage" class="button danger-outline" type="button">Remove picture</button>
+                    </div>
+                    <label class="field" for="githubInput">GitHub URL
+                        <input id="githubInput" type="url" placeholder="https://github.com/username">
+                    </label>
+                    <label class="field" for="linkedinInput">LinkedIn URL
+                        <input id="linkedinInput" type="url" placeholder="https://linkedin.com/in/username">
+                    </label>
+                    <label class="field full" for="websiteInput">Other social / website URL
+                        <input id="websiteInput" type="url" placeholder="https://example.com">
+                    </label>
+                    <div class="form-actions full">
+                        <button class="button primary" type="submit">Save profile</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="section-title">
+                    <div>
+                        <h2 id="projectFormTitle">Add a project</h2>
+                        <p>Title and description are required; links and image are optional.</p>
+                    </div>
+                    <button id="cancelProjectEdit" class="button secondary" type="button" hidden>Cancel edit</button>
+                </div>
+                <form id="projectForm" class="form-grid">
+                    <label class="field full" for="projectTitle">Title
+                        <input id="projectTitle" maxlength="160" required>
+                    </label>
+                    <label class="field full" for="projectDescription">Description
+                        <textarea id="projectDescription" rows="4" maxlength="5000" required></textarea>
+                    </label>
+                    <label class="field" for="projectLiveUrl">Live URL
+                        <input id="projectLiveUrl" type="url" placeholder="https://example.com">
+                    </label>
+                    <label class="field" for="projectGithubUrl">GitHub URL
+                        <input id="projectGithubUrl" type="url" placeholder="https://github.com/username/project">
+                    </label>
+                    <label class="field full" for="projectImageInput">Project image
+                        <input id="projectImageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                    </label>
+                    <div class="field image-preview-field full">
+                        <span>Selected preview</span>
+                        <img id="projectImagePreview" alt="Selected project preview" hidden>
+                    </div>
+                    <div class="form-actions full">
+                        <button id="saveProjectButton" class="button primary" type="submit">Add project</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Existing projects</h2>
+                <div id="adminProjects" class="admin-projects" aria-live="polite"></div>
+            </section>
+
+            <section class="panel">
+                <h2>Contact messages</h2>
+                <p>Messages sent from the portfolio appear here. Use “Reply by email” to respond.</p>
+                <div id="adminMessages" class="admin-messages" aria-live="polite"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
